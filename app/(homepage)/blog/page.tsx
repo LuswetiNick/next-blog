@@ -2,6 +2,7 @@ import LoadBlogPostsSkeleton from "@/components/loading/loading-blog-posts"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { api } from "@/convex/_generated/api"
+import { postDateFormatter } from "@/lib/utils"
 import { fetchQuery } from "convex/nextjs"
 import { ArrowRightIcon, CalendarDaysIcon } from "lucide-react"
 import Image from "next/image"
@@ -39,9 +40,12 @@ async function LoadingBlogPosts() {
           <CardHeader>
             <div className="relative h-59.5 overflow-hidden rounded-lg">
               <Image
-                src="https://images.unsplash.com/photo-1779896412291-dd291eaefd4b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dk"
+                src={
+                  post.imageUrl ??
+                  "https://images.unsplash.com/photo-1779896412291-dd291eaefd4b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dk"
+                }
                 alt={post.title}
-                className="transition-transform duration-300 group-hover:scale-105"
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
                 fill
               />
             </div>
@@ -57,7 +61,9 @@ async function LoadingBlogPosts() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <CalendarDaysIcon className="size-4" />
-                <span className="text-base">{post._creationTime}</span>
+                <span className="text-base">
+                  {postDateFormatter.format(new Date(post._creationTime))}
+                </span>
               </div>
               <Button
                 variant="outline"

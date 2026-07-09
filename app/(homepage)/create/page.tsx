@@ -29,6 +29,7 @@ export default function CreatePage() {
     defaultValues: {
       title: "",
       content: "",
+      image: undefined,
     },
   })
 
@@ -71,6 +72,7 @@ export default function CreatePage() {
                   </Field>
                 )}
               />
+
               <Controller
                 name="content"
                 control={form.control}
@@ -82,6 +84,28 @@ export default function CreatePage() {
                       id="blog-form-content"
                       aria-invalid={fieldState.invalid}
                       placeholder="Write your blog post here..."
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+              <Controller
+                name="image"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="blog-form-image">Image</FieldLabel>
+                    <Input
+                      aria-invalid={fieldState.invalid}
+                      placeholder="Super cool blog content"
+                      type="file"
+                      accept="image/*"
+                      onChange={(event) => {
+                        const file = event.target.files?.[0]
+                        field.onChange(file)
+                      }}
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />

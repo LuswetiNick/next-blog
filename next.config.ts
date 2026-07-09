@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         port: "",
       },
+      {
+        hostname: "artful-minnow-31.convex.cloud",
+        protocol: "https",
+        port: "",
+      },
     ],
   },
 }
