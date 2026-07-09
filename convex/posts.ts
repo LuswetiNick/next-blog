@@ -1,5 +1,5 @@
 import { ConvexError, v } from "convex/values"
-import { mutation } from "./_generated/server"
+import { mutation, query } from "./_generated/server"
 import { authComponent } from "./auth"
 
 export const createBlogPost = mutation({
@@ -15,5 +15,13 @@ export const createBlogPost = mutation({
       authorId: user._id,
     })
     return blogArticle
+  },
+})
+
+export const getAllBlogPosts = query({
+  args: {},
+  handler: async (ctx) => {
+    const posts = await ctx.db.query("posts").order("desc").collect()
+    return posts
   },
 })
