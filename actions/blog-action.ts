@@ -3,6 +3,7 @@
 import { api } from "@/convex/_generated/api"
 import { fetchAuthMutation } from "@/lib/auth-server"
 import { BlogPost, blogPostSchema } from "@/schemas/blog"
+import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 export async function createBlogPostAction(values: BlogPost) {
@@ -40,5 +41,6 @@ export async function createBlogPostAction(values: BlogPost) {
     }
   }
 
+  revalidatePath("/blog")
   return redirect("/")
 }
