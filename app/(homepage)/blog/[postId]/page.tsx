@@ -1,9 +1,11 @@
 import CommentSection from "@/components/comment-section"
 import BlogNotFound from "@/components/empty-states/blog-not-found"
+import PostPresence from "@/components/post-presence"
 import { buttonVariants } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { api } from "@/convex/_generated/api"
 import { Id } from "@/convex/_generated/dataModel"
+import { fetchAuthQuery } from "@/lib/auth-server"
 import { postDateFormatter } from "@/lib/utils"
 import { fetchQuery, preloadQuery } from "convex/nextjs"
 import { ArrowLeftIcon } from "lucide-react"
@@ -38,13 +40,14 @@ export async function generateMetadata({
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { postId } = await params
 
-  const [blogPost, preloadedComments] = await Promise.all([
+  const [blogPost, preloadedComments, userId] = await Promise.all([
     await fetchQuery(api.posts.getBlogPostById, {
       postId: postId,
     }),
     await preloadQuery(api.comments.getCommentsByPostId, {
       postId: postId,
     }),
+    await fetchAuthQuery(api.presence.getUserId),
   ])
 
   if (!blogPost) {
@@ -73,6 +76,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           Published on{" "}
           {postDateFormatter.format(new Date(blogPost._creationTime))}
         </p>
+        <div className="text-background">
+          <PostPresence roomId={blogPost._id} userId={userId} />
+        </div>
       </div>
       <Separator className="my-8" />
       <div className="mt-6">
