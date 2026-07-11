@@ -5,9 +5,15 @@ import { api } from "@/convex/_generated/api"
 import { postDateFormatter } from "@/lib/utils"
 import { fetchQuery } from "convex/nextjs"
 import { ArrowRightIcon, CalendarDaysIcon } from "lucide-react"
+import { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
+
+export const metadata: Metadata = {
+  title: "Blog Pro | Blogs",
+  description: "Expand your knowledge with these hand-picked posts.",
+}
 
 export default function BlogPage() {
   return (

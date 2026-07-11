@@ -7,11 +7,32 @@ import { Id } from "@/convex/_generated/dataModel"
 import { postDateFormatter } from "@/lib/utils"
 import { fetchQuery, preloadQuery } from "convex/nextjs"
 import { ArrowLeftIcon } from "lucide-react"
+import { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
 interface BlogPostPageProps {
   params: Promise<{ postId: Id<"posts"> }>
+}
+
+export async function generateMetadata({
+  params,
+}: BlogPostPageProps): Promise<Metadata> {
+  const { postId } = await params
+
+  const blogPost = await fetchQuery(api.posts.getBlogPostById, {
+    postId: postId,
+  })
+  if (!blogPost) {
+    return {
+      title: "Blog Post Not Found",
+      description: "The blog post you are looking for was not found",
+    }
+  }
+  return {
+    title: blogPost.title,
+    description: blogPost.content,
+  }
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
