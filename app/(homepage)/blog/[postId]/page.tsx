@@ -1,10 +1,11 @@
+import CommentSection from "@/components/comment-section"
 import BlogNotFound from "@/components/empty-states/blog-not-found"
 import { buttonVariants } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { api } from "@/convex/_generated/api"
 import { Id } from "@/convex/_generated/dataModel"
 import { postDateFormatter } from "@/lib/utils"
-import { fetchQuery } from "convex/nextjs"
+import { fetchQuery, preloadQuery } from "convex/nextjs"
 import { ArrowLeftIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -16,9 +17,15 @@ interface BlogPostPageProps {
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { postId } = await params
 
-  const blogPost = await fetchQuery(api.posts.getBlogPostById, {
-    postId: postId,
-  })
+  const [blogPost, preloadedComments] = await Promise.all([
+    await fetchQuery(api.posts.getBlogPostById, {
+      postId: postId,
+    }),
+    await preloadQuery(api.comments.getCommentsByPostId, {
+      postId: postId,
+    }),
+  ])
+
   if (!blogPost) {
     return <BlogNotFound />
   }
@@ -51,6 +58,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <p className="text-lg text-foreground/90">{blogPost.content}</p>
       </div>
       <Separator className="my-8" />
+      <CommentSection preloadedComments={preloadedComments} />
     </div>
   )
 }
